@@ -20,9 +20,11 @@ A responsive portfolio website built with Next.js, TypeScript, and Tailwind CSS.
 
 ## Deployment
 
-This project uses a GitHub Action to automatically build a Docker image and publish it to Docker Hub whenever changes are pushed to the `main` branch. 
+The site is exported as plain files and served by Cloudflare Workers static assets. Cloudflare builds and deploys every push to the `main` branch, using these settings:
 
-The production environment, served via AWS CloudFront, is configured to pull the latest Docker image from Docker Hub. This setup ensures that deployments to the `main` branch are automatically built and deployed to production with no manual intervention required.
+- **Root directory**: `nextjs-docker`
+- **Build command**: `npm run build`
+- **Deploy command**: `npx wrangler deploy`
 
 ## License
 

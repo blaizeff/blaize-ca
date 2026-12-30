@@ -1,0 +1,54 @@
+/* ---------- every other way: the address and the call, then, further down and quieter, two places to look. Last, on its own, where Blaize is: nothing to press ---------- */
+.list,
+.links {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+}
+.links {
+  justify-content: start;
+  margin-top: var(--s6);
+}
+.place {
+  width: fit-content;
+  min-height: 0;
+  margin-top: var(--s6);
+}
+.w-addr {
+  display: flex;
+  align-items: center;
+  column-gap: 4px;
+}
+/* the button to copy is an icon. What it does, and that it is done, is said beside it. */
+.copy {
+  position: relative;
+  width: 48px;
+}
+.copy::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: calc(100% + 6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--t-hover) ease;
+}
+.copy:is(:focus-visible, .told)::after {
+  opacity: 1;
+}
+@media (hover: hover) {
+  .copy:hover::after {
+    opacity: 1;
+  }
+}
+@keyframes cool {
+  from {
+    color: var(--hot);
+    text-shadow: 0 0 18px rgba(251, 176, 94, 0.75);
+  }
+  to {
+    text-shadow: 0 0 18px rgba(251, 176, 94, 0);
+  }
+}
+.cool {
+  animation: cool calc(3 * var(--t-hover)) ease-out;
+}

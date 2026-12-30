@@ -1,0 +1,61 @@
+/* ---------- words. The first letters of large lines are moved a little to the left, so that what lines up is the ink. ---------- */
+h2 {
+  font: 500 var(--big)/var(--hl) var(--disp);
+  letter-spacing: -0.022em;
+}
+#h-contact {
+  margin-left: -0.045em;
+}
+.role {
+  font: var(--role-weight) var(--ts, 24px)/1.2 var(--disp);
+  letter-spacing: 0.002em;
+} /* a change here: run scripts/draw-title.py and cut-letters.mjs again. The weight: scene/drawing/marble/marble.json */
+.at {
+  color: var(--ink2);
+}
+.say h2 {
+  max-width: 11.9em;
+  margin-left: -0.055em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.say h2:lang(fr) {
+  margin-left: -0.022em;
+}
+.how,
+.invite {
+  font: 400 var(--body)/1.4 var(--sans);
+  color: var(--ink2);
+  margin-left: -0.075em;
+  text-wrap: balance;
+}
+.how:lang(fr) {
+  margin-left: -0.035em;
+}
+.how {
+  margin-top: var(--s3);
+}
+.ph {
+  white-space: nowrap;
+  color: var(--ink);
+}
+.ask {
+  margin-top: var(--s6);
+}
+.ask .btn {
+  margin-top: var(--s3);
+}
+.behind {
+  margin-top: var(--s6);
+  max-width: min(100%, 34em);
+  font: 400 var(--ui)/1.55 var(--sans);
+  color: var(--ink3);
+  text-wrap: pretty;
+}
+.behind span {
+  white-space: nowrap;
+  transition: color var(--t-hover) ease;
+}
+.behind .hit {
+  color: var(--ink);
+}

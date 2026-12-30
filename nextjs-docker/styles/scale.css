@@ -1,0 +1,118 @@
+/* ---------- one scale, one grid. --v is 1% of the largest 16:9 box that fits the window; type, controls and space all grow with it.
+   The content box is --W wide: twelve columns, in the middle of the window. The middle page and the contact page both start on its left
+   edge, and the corner tools end on its right one. Spaces are steps of 8 pixels at every size. ---------- */
+.site > * {
+  --v: min(1cqw, 1.7778cqh);
+  --ui: clamp(1rem, calc(7.5px + 0.7 * var(--v)), 1.625rem);
+  --body: clamp(1.125rem, calc(7px + 0.95 * var(--v)), 2rem);
+  --big: clamp(46px, calc(3.9 * var(--v)), 100px);
+  --nh: clamp(50px, calc(3.6 * var(--v)), 88px);
+  --edge: clamp(12px, calc(1.25 * var(--v)), 32px);
+  --foot: calc(var(--edge) + 0.5 * var(--nh));
+  --W: max(calc(72.2222 * var(--v)), min(1000px, calc(100cqw - 2 * clamp(20px, 5cqw, 104px))));
+  --mx: calc(0.5 * (100cqw - var(--W)));
+  --gut: 24px;
+  --col: calc((var(--W) - 11 * var(--gut)) / 12);
+  --state: calc(0.065 * var(--W)); /* the statement: its two lines take eight columns */
+  --s1: 8px;
+  --s2: 16px;
+  --s3: 24px;
+  --s4: 32px;
+  --s6: 48px;
+  --row: 48px;
+  --bh: 56px;
+  --lh: calc(1.5 * var(--body));
+  --lb: calc(1.35 * var(--ui));
+  --hl: calc(1.1 * var(--big));
+  --ico: calc(1.25 * var(--body));
+  --ig: calc(0.5 * var(--body)); /* the column of icons, and the space between it and the words */
+  --r0: 5;
+}
+@supports (width: round(1.5px, 1px)) {
+  .site > * {
+    --gut: max(24px, round(calc(1.7 * var(--v)), 8px));
+    --s1: max(8px, round(calc(0.5 * var(--v)), 8px));
+    --s2: max(16px, round(calc(1.1 * var(--v)), 8px));
+    --s3: max(24px, round(calc(1.7 * var(--v)), 8px));
+    --s4: max(32px, round(calc(2.2 * var(--v)), 8px));
+    --s6: max(48px, round(calc(3.4 * var(--v)), 8px));
+    --row: max(48px, round(calc(2.8 * var(--v)), 8px));
+    --bh: clamp(56px, round(calc(3.75 * var(--v)), 8px), 88px);
+    --lh: round(calc(1.5 * var(--body)), 4px);
+    --lb: round(calc(1.35 * var(--ui)), 4px);
+    --hl: round(calc(1.1 * var(--big)), 8px);
+  }
+}
+/* a low window */
+@container site (max-height:679px) {
+  .site > * {
+    --r0: 4;
+    --s4: 24px;
+    --s6: 40px;
+  }
+}
+@container site (max-height:599px) {
+  .site > * {
+    --r0: 3;
+  }
+}
+/* a tablet held upright, and any other window taller than it is wide */
+@container site (min-width:560px) and (min-height:560px) and ((max-width:899px) or (max-aspect-ratio:1/1)) {
+  .site > * {
+    --v: 1.6cqw;
+    --W: calc(100cqw - 2 * clamp(28px, 8cqw, 140px));
+    --state: calc(0.0875 * var(--W));
+    --r0: 5;
+  }
+}
+/* a phone */
+@container site (max-width:559px) {
+  .site > * {
+    --W: calc(100cqw - 40px);
+    --big: clamp(27px, 8.55cqw, 40px);
+    --state: var(--big);
+    --hl: calc(1.1 * var(--big));
+    --s3: 16px;
+    --s4: 16px;
+    --r0: 5;
+  }
+}
+@container site (max-width:559px) and (max-height:899px) {
+  .site > * {
+    --r0: 4;
+  }
+}
+@container site (max-width:559px) and (max-height:759px) {
+  .site > * {
+    --r0: 3;
+  }
+}
+@container site (max-width:559px) and (max-height:619px) {
+  .site > * {
+    --r0: 2;
+  }
+}
+/* a phone on its side */
+@container site (min-width:560px) and (max-height:559px) {
+  .site > * {
+    --W: min(860px, calc(100cqw - 2 * clamp(20px, 5cqw, 104px)));
+    --big: 28px;
+    --state: clamp(28px, 4.4cqw, 38px);
+    --hl: 32px;
+    --bh: 48px;
+    --edge: 8px;
+    --s3: 12px;
+    --s4: 8px;
+    --r0: 3;
+  }
+}
+@container site (min-width:560px) and (max-height:409px) {
+  .site > * {
+    --r0: 2;
+  }
+}
+@container site (min-width:560px) and (max-height:329px) {
+  .site > * {
+    --r0: 1;
+  }
+}

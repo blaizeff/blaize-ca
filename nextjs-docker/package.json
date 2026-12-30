@@ -1,31 +1,39 @@
 {
+  "name": "blaize-ca",
   "private": true,
   "scripts": {
+    "fonts": "node scripts/fetch-fonts.mjs",
+    "sound": "node --env-file-if-exists=.env.local scripts/fetch-sound.mjs",
+    "predev": "npm run fonts && npm run sound",
     "dev": "next dev",
+    "prebuild": "npm run fonts && npm run sound",
     "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "type-check": "tsc --pretty --noEmit"
+    "postbuild": "node scripts/write-policies.mjs",
+    "start": "wrangler dev",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "type-check": "next typegen && tsc --noEmit",
+    "test": "playwright test",
+    "share-images": "node scripts/share-images.mjs"
+  },
+  "engines": {
+    "node": ">=22.19"
   },
   "dependencies": {
-    "@tabler/icons-react": "^3.34.0",
-    "clsx": "^2.1.1",
-    "lottie-react": "^2.4.1",
-    "motion": "^12.19.2",
-    "next": "14.2.3",
-    "postcss": "^8.5.6",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "tailwind-merge": "^3.3.1",
-    "tailwindcss": "3.4.3"
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "0.174.0"
   },
   "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "autoprefixer": "^10.4.19",
-    "eslint": "^8",
-    "eslint-config-next": "14.0.4",
-    "typescript": "^5"
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-config-next": "^16.5.3",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.177.0"
   }
 }

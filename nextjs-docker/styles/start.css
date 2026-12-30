@@ -1,0 +1,54 @@
+/* the way on, said in a line. It is there from the first moment, before any fire: see cueBox() */
+.js .site.boot .fuse,
+.on .fuse {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: calc(var(--fy) - 12px) 0 auto;
+  width: fit-content;
+  margin-inline: auto;
+  padding: 12px 20px;
+  border-radius: 14px;
+  font: 400 var(--fc)/1.5 var(--sans);
+  white-space: nowrap;
+  color: var(--ink2);
+  -webkit-tap-highlight-color: transparent;
+  transition: color var(--t-hover) ease;
+  animation: breathe var(--t-breath) ease-in-out infinite alternate;
+}
+.fuse .touch {
+  display: none;
+}
+@media (hover: none) and (pointer: coarse) {
+  .fuse .touch {
+    display: block;
+  }
+  .fuse .mouse {
+    display: none;
+  }
+}
+@keyframes breathe {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+/* whoever is on it reads it at rest */
+.fuse:is(:active, :focus-visible),
+.soon .fuse {
+  color: var(--ink);
+  animation: none;
+}
+@media (hover: hover) {
+  .fuse:hover {
+    color: var(--ink);
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fuse {
+    animation: none;
+  }
+}

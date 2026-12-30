@@ -1,0 +1,104 @@
+/* ---------- text version ---------- */
+.site:not(.on) .doc {
+  max-width: calc(36 * var(--body));
+  margin-inline: auto;
+  padding: calc(var(--edge) + var(--nh) + 12cqh) clamp(20px, 5cqw, 48px) clamp(40px, 9cqh, 96px);
+  display: grid;
+  gap: clamp(72px, 16cqh, 150px);
+}
+.mark {
+  display: block;
+  width: min(100%, calc(20 * var(--body)));
+  height: auto;
+  margin-bottom: calc(1.1 * var(--body));
+  fill: var(--ink);
+  overflow: visible;
+}
+.site:not(.on) .role {
+  font-size: clamp(21px, calc(1.35 * var(--body)), 44px);
+}
+.site:not(.on) .write {
+  max-width: calc(28 * var(--body));
+}
+.site:not(.on) .ways {
+  margin-top: var(--s6);
+}
+/* the text fades out before it gets to the nav and the icon beside it */
+.site:not(.on) {
+  scroll-padding: 112px 0 48px;
+}
+.site:not(.on) .nav::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(2 * var(--edge) + var(--nh) + 20px);
+  background: linear-gradient(#0d1b28 calc(100% - 28px), rgba(13, 27, 40, 0));
+  pointer-events: none;
+}
+@container site (max-width:559px) {
+  .site:not(.on) .btn {
+    width: 100%;
+  }
+  .site:not(.on) .sendrow {
+    flex-wrap: wrap;
+  }
+  .site:not(.on) .doc {
+    padding-top: calc(var(--edge) + var(--nh) + 9cqh);
+  }
+}
+/* before the flame is ready: the same first screen, asleep, so nothing jumps when it wakes */
+.js .site.boot {
+  overflow: hidden;
+}
+.js .site.boot.reloaded .s-start,
+.js .site.boot .tools,
+.js .site.boot .s-work,
+.js .site.boot .s-contact {
+  visibility: hidden;
+}
+.js .site.boot .doc {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  display: block;
+}
+.js .site.boot .s-start {
+  position: absolute;
+  inset: 0;
+}
+.js .site.boot .mark {
+  position: absolute;
+  left: 50%;
+  top: var(--mt);
+  width: var(--mw, 440px);
+  margin: 0 0 0 calc(var(--mw, 440px) / -2);
+  fill: var(--plain-name);
+}
+.js .site.boot .mark .fl {
+  opacity: 0;
+}
+.js .site.boot .role,
+.on .role {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--hy, 60%);
+  font-size: var(--ts, 24px);
+  text-align: center;
+}
+@container site (max-width:699px) {
+  .at {
+    display: block;
+    margin-top: 0.18em;
+    font-size: max(16px, 0.82em);
+  }
+}
+/* the words under the name in the colour of the stone before there is any fire, see page/plain-stone.ts */
+.js .boot .asleep .role {
+  color: var(--plain-role);
+}
+.js .boot .asleep .at {
+  color: var(--plain-at);
+}

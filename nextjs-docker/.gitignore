@@ -39,5 +39,17 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# fetched before a build, see scripts/fetch-fonts.mjs
+/fonts/ClashGrotesk-Variable.woff2
+# the same, see scripts/fetch-sound.mjs
+/public/sound/
+
 # cloudflare
-.wrangler/
+/.wrangler/
+
+# python
+__pycache__/
+
+# playwright
+/test-results/
+/playwright-report/

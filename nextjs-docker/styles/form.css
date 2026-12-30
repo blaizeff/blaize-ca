@@ -1,0 +1,166 @@
+/* ---------- the form: two boxes to write in, a step lighter than the sky. Their bottom edge is the line that the ember lights. ---------- */
+.fld {
+  position: relative;
+  width: 100%;
+}
+.fld label,
+.err,
+.note {
+  display: block;
+  font: 400 var(--ui)/var(--lb) var(--sans);
+  color: var(--ink2);
+}
+.fld label {
+  margin-bottom: var(--s1);
+  transition: color var(--t-hover) ease;
+}
+.paper {
+  position: relative;
+  isolation: isolate;
+  border-radius: 8px 8px 2px 2px;
+  background: rgba(168, 187, 204, 0.06);
+  transition: background-color var(--t-hover) ease;
+}
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  border-radius: 0 0 2px 2px;
+  background: #7f93a6;
+  pointer-events: none;
+  transition: background-color var(--t-hover) ease;
+}
+/* and lights the foot of the box, behind the words */
+.paper::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: min(100%, calc(2.1 * var(--lh)));
+  border-radius: inherit;
+  background: linear-gradient(
+    0deg,
+    rgba(251, 176, 94, 0.2),
+    rgba(251, 176, 94, 0.075) 40%,
+    rgba(251, 176, 94, 0)
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+.site:not(.on) .fld.next .paper::before {
+  opacity: 1;
+}
+.on .paper::before {
+  opacity: var(--g, 0);
+}
+.fld :is(input, textarea) {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  color: var(--ink);
+  font: 400 var(--body)/var(--lh) var(--sans);
+  caret-color: var(--amber);
+  cursor: text;
+  resize: none;
+  -webkit-appearance: none;
+  appearance: none;
+  padding: calc(0.5 * (var(--bh) - var(--lh))) var(--s2);
+}
+/* an example of how to begin: fainter than what is written, and still easy to read */
+.fld ::placeholder {
+  color: rgba(234, 241, 247, 0.6);
+  opacity: 1;
+}
+.fld input {
+  height: var(--bh);
+}
+.fld textarea {
+  height: calc(var(--rows, var(--r0)) * var(--lh) + var(--bh) - var(--lh));
+  scrollbar-width: none;
+}
+.fld textarea::-webkit-scrollbar {
+  display: none;
+}
+@media (hover: hover) {
+  .paper:hover {
+    background: rgba(168, 187, 204, 0.1);
+  }
+  .paper:hover::after {
+    background: var(--ink2);
+  }
+}
+.fld:focus-within .paper {
+  background: rgba(168, 187, 204, 0.1);
+}
+.fld:focus-within label {
+  color: var(--ink);
+}
+.fld :focus-visible {
+  outline: none;
+}
+/* amber while it is the next thing to do, white where one is writing */
+.rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: max(2px, round(calc(0.14 * var(--v)), 1px));
+  border-radius: 1px;
+  background: var(--amber);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--t-hover) ease,
+    background-color var(--t-hover) ease;
+}
+.fld.next .rule {
+  opacity: 1;
+  box-shadow: 0 0 calc(0.8 * var(--body)) rgba(251, 176, 94, 0.42);
+}
+.fld:not(.next):focus-within .rule {
+  opacity: 1;
+  background: var(--ink);
+}
+/* what is missing is said in the label's own place, so nothing moves */
+.err {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--ink);
+}
+.fld.next .err {
+  color: var(--amber);
+}
+.err:empty,
+.note:empty {
+  display: none;
+}
+.fld.bad label {
+  opacity: 0;
+}
+.write h2 {
+  margin-bottom: var(--s4);
+}
+.from {
+  margin-top: var(--s4);
+}
+.sendrow {
+  display: flex;
+  align-items: center;
+  gap: 8px calc(1.1 * var(--body));
+  margin-top: var(--s4);
+}
+.note {
+  flex: 1;
+  color: var(--ink);
+  text-wrap: balance;
+}
+/* large enough to touch, without taking any room */
+.note a {
+  padding-block: calc(0.5 * (44px - var(--lb)));
+}

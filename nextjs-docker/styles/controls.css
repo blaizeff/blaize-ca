@@ -1,0 +1,235 @@
+/* ---------- three things to press: the button, the underlined link, the quiet icon ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  height: var(--bh);
+  min-width: calc(3.6 * var(--bh));
+  padding: 0 1.4em;
+  border-radius: 999px;
+  font: 600 var(--body)/1 var(--sans);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--cold);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(168, 187, 204, 0.42),
+    0 0 calc(0.55 * var(--bh)) rgba(251, 176, 94, 0);
+  transition:
+    color var(--t-hover) ease,
+    box-shadow var(--t-hover) ease,
+    transform var(--t-press) var(--out);
+}
+.btn .ic {
+  transition: transform var(--t-hover) var(--out);
+}
+.btn::before {
+  background:
+    radial-gradient(
+      circle calc(1.5 * var(--bh)) at var(--px, 50%) var(--py, 50%),
+      rgba(255, 231, 199, var(--gl, 0)) 0,
+      rgba(255, 231, 199, 0) 100%
+    ),
+    var(--amber);
+  transition: clip-path var(--t-hover) cubic-bezier(0.5, 0, 0.8, 0.5);
+}
+/* lit: the fire spreads over it from the place where it was touched */
+.btn.ready {
+  color: var(--onamber);
+  box-shadow:
+    inset 0 0 0 1.5px rgba(251, 176, 94, 0),
+    0 0 calc(0.55 * var(--bh)) rgba(251, 176, 94, 0.24);
+  transition:
+    color calc(0.5 * var(--t-light)) ease,
+    box-shadow var(--t-light) ease,
+    transform var(--t-press) var(--out);
+}
+.btn.ready::before {
+  clip-path: circle(160% at var(--px, 50%) var(--py, 50%));
+  transition: clip-path var(--t-light) cubic-bezier(0.25, 0.6, 0.35, 1);
+}
+.btn:active {
+  transform: scale(0.975);
+}
+.btn > * {
+  transition:
+    opacity var(--t-press) ease,
+    transform var(--t-hover) var(--out);
+}
+.btn.busy {
+  cursor: progress;
+}
+.btn.busy > * {
+  opacity: 0.6;
+}
+@media (hover: hover) {
+  .btn:not(.ready):hover {
+    box-shadow:
+      inset 0 0 0 1.5px var(--ink2),
+      0 0 0 rgba(251, 176, 94, 0);
+  }
+  .btn.ready:hover {
+    box-shadow:
+      inset 0 0 0 1.5px rgba(251, 176, 94, 0),
+      0 0 calc(0.8 * var(--bh)) rgba(251, 176, 94, 0.36);
+  }
+  .btn.ready:hover .ic {
+    transform: translateX(4px);
+  }
+  #send.ready:hover .ic {
+    transform: translate(3px, -3px);
+  }
+  .site:not(.on) .btn.ready:hover::before {
+    background: #ffc27e;
+  }
+}
+/* Whatever opens elsewhere is underlined, and answers a pointer or the keyboard, always in the same way. Its icon stands
+   in a column of its own. */
+.lk,
+.place {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ig);
+  white-space: nowrap;
+  min-height: var(--row);
+  font: 500 var(--ui)/1.2 var(--sans);
+  color: var(--ink2);
+  text-decoration: none;
+  border-radius: 6px;
+  transition:
+    color var(--t-hover) ease,
+    opacity var(--t-press) ease;
+}
+:is(.lk, .place) .ic {
+  margin-inline: calc(0.5 * (var(--ico) - 1.25em));
+  color: var(--ink2);
+}
+.lk span {
+  text-decoration: underline 1px var(--under);
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color var(--t-hover) ease;
+}
+.lk.big {
+  font: 500 var(--body)/1.2 var(--disp);
+  letter-spacing: 0.002em;
+  color: var(--ink);
+}
+.lk:active {
+  opacity: 0.72;
+}
+.lk:focus-visible {
+  color: var(--ink);
+}
+.lk:focus-visible span {
+  text-decoration-color: var(--ink);
+}
+@media (hover: hover) {
+  .lk:hover {
+    color: var(--ink);
+  }
+  .lk:hover span {
+    text-decoration-color: var(--ink);
+  }
+}
+.tb {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 999px;
+  font: 500 var(--ui)/1 var(--sans);
+  white-space: nowrap;
+  color: var(--ink2);
+  transition:
+    color var(--t-hover) ease,
+    background-color var(--t-hover) ease,
+    transform var(--t-press) var(--out);
+}
+/* each has a second icon: for what is done, or for the way back */
+.tb .b,
+.tb:is(.done, .off) .a,
+.site:not(.on) #mode .a {
+  display: none;
+}
+.tb:is(.done, .off) .b,
+.site:not(.on) #mode .b {
+  display: block;
+}
+@media (hover: hover) {
+  .tb:hover {
+    color: var(--ink);
+    background-color: rgba(234, 241, 247, 0.1);
+  }
+}
+.tb:active {
+  color: var(--ink);
+  background-color: rgba(234, 241, 247, 0.18);
+  transform: scale(0.97);
+}
+/* the two in the corner, on one line with the nav */
+.tools {
+  --side: clamp(44px, calc(0.88 * var(--nh)), 72px);
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  height: 0;
+  padding-right: var(--edge);
+  pointer-events: none;
+}
+.tool {
+  position: relative;
+  flex: none;
+  width: var(--side);
+  height: var(--side);
+  min-height: 0;
+  margin-top: calc(var(--edge) + 0.5 * (var(--nh) - var(--side)));
+  pointer-events: auto;
+}
+.tool .ic {
+  width: 1.4em;
+  height: 1.4em;
+}
+.tool:focus-visible {
+  color: var(--ink);
+  border-radius: 999px;
+  outline-offset: -3px;
+}
+/* what a press does. A finger gets none: there is nothing to rest on. */
+.tool::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  padding: 0.55em 0.8em;
+  border-radius: 10px;
+  font: 500 max(16px, calc(0.9 * var(--ui)))/1 var(--sans);
+  color: var(--ink);
+  background: #1b3143;
+  box-shadow: inset 0 0 0 1px rgba(234, 241, 247, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--t-press) ease,
+    visibility 0s var(--t-press);
+}
+.tools:not(.told) .tool:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity var(--t-hover) ease var(--t-tip);
+}
+@media (hover: hover) {
+  .tools:not(.told) .tool:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity var(--t-hover) ease var(--t-tip);
+  }
+}

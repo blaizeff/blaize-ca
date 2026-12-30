@@ -1,0 +1,11 @@
+.next
+.wrangler
+out
+content/title.json
+licenses
+next-env.d.ts
+package-lock.json
+sound/free/ember.json
+scene/drawing/marble/marble.json
+scene/drawing/letters/letters.json
+scripts/title-outlines.json

@@ -1,0 +1,169 @@
+/* EMBER. One dark slate palette. Amber marks the next step toward contact, and the flame in the name. Nothing else.
+   The base styles are the text version (also the fallback without WebGL). The class .on switches to the flight. */
+@property --tc {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #eaf1f7;
+}
+@property --la {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+:root {
+  --bg: #0e1c29;
+  --ink: #eaf1f7;
+  --ink2: #a8bbcc;
+  --ink3: #8399ae;
+  --under: #7e92a5;
+  --amber: #fbb05e;
+  --hot: #ffe7c7;
+  --onamber: #10202e;
+  --cold: #263d50;
+  --out: cubic-bezier(0.2, 0.75, 0.2, 1);
+  --disp: var(--font-clash), 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --sans: var(--font-familjen), 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --mono: var(--font-plex-mono), ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overscroll-behavior: none;
+  background: var(--bg);
+  color-scheme: dark;
+}
+body {
+  overflow: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+h1,
+h2,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+a {
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] {
+  display: none !important;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+:focus {
+  outline: none;
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+h1:focus-visible,
+h2:focus-visible {
+  outline: none;
+}
+::selection {
+  background: rgba(168, 187, 204, 0.34);
+}
+
+.site {
+  position: fixed;
+  inset: 0;
+  container: site/size;
+  isolation: isolate;
+  overflow: hidden auto;
+  overscroll-behavior: none;
+  color: var(--ink);
+  font: 400 18px/1.4 var(--sans);
+  background: radial-gradient(92% 92% at 50% 42%, #112130 0%, #0d1b28 45%, #09141e 100%);
+}
+.gl,
+.over,
+.names,
+.fuse {
+  display: none;
+}
+/* icons are part of the words beside them: their colour, and a quarter larger than the letters */
+.ic {
+  display: block;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.source {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+/* a trap for machines that fill in forms: see worker/message */
+.trap {
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+}
+html:not(.js) .copy {
+  display: none;
+}
+/* the page for an address that does not exist */
+.lost {
+  display: grid;
+  gap: 24px;
+  place-content: center;
+  height: 100%;
+  padding: 24px;
+  color: var(--ink2);
+  font: 400 18px/1.4 var(--sans);
+}
+.lost .logo {
+  width: 160px;
+  height: auto;
+  margin-bottom: 24px;
+}
+.lost h1 {
+  color: var(--ink);
+  font: 500 28px/1.2 var(--disp);
+}
+/* an unseen copy of the message box, see page/message-box.ts */
+.mirror {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  visibility: hidden;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+  pointer-events: none;
+}

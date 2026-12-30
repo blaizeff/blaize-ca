@@ -1,0 +1,180 @@
+/* ---------- the flight ---------- */
+.site.on {
+  overflow: hidden;
+  overflow: clip;
+  background: var(--bg);
+  touch-action: pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.on .gl {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+.on .over {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 8;
+  pointer-events: none;
+}
+.on .doc {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.on .stop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden auto;
+  /* the page has a swing of its own, see scene/journey/swing.js */
+  overscroll-behavior: none;
+  scrollbar-width: none;
+}
+/* one finger flies, two fingers zoom; and while the page is zoomed one finger moves it about */
+.on .stop,
+.on .stop * {
+  touch-action: pinch-zoom;
+}
+.on textarea.long {
+  touch-action: pan-y pinch-zoom;
+}
+.on.zoomed,
+.on.zoomed .stop,
+.on.zoomed .stop * {
+  touch-action: auto;
+}
+.on .stop::-webkit-scrollbar {
+  display: none;
+}
+.on .stop.act {
+  pointer-events: auto;
+}
+.on .stop:not(.act) * {
+  pointer-events: none;
+}
+.on .mark {
+  display: none;
+}
+/* in the flight it is cut from stone, see scene/drawing/title.js. The words stay here for whoever has them read out, and as the measure for it. */
+.on .role {
+  opacity: 0;
+  transition: opacity var(--t-light) ease;
+}
+/* reloaded in the middle of the page: it comes up out of the dark */
+@keyframes rise {
+  from {
+    opacity: 0;
+  }
+}
+.on.reloaded :is(.gl, .doc, .names) {
+  animation: rise var(--t-fade) ease-out;
+}
+.on .s-start {
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+
+/* words cut away by the burning edge */
+.old {
+  position: absolute;
+  z-index: 7;
+  pointer-events: none;
+  margin: 0;
+}
+.on textarea.gone {
+  color: transparent;
+  caret-color: transparent;
+  transition: none;
+}
+.pull {
+  position: absolute;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.pull i {
+  font-style: normal;
+  color: var(--ink);
+}
+.swap .doc,
+.swap .names,
+.swap .nav {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+/* text that takes light from the ember: a warm gradient placed from the scene every frame */
+.on .lit {
+  --tc: var(--ink);
+  --lr: 240px;
+  color: transparent;
+  background-image:
+    radial-gradient(
+      circle var(--lr) at var(--lx, -900px) var(--ly, 0px),
+      rgba(255, 232, 200, calc(var(--la) * 1)) 0,
+      rgba(251, 176, 94, calc(var(--la) * 0.9)) 26%,
+      rgba(251, 176, 94, calc(var(--la) * 0.35)) 60%,
+      rgba(251, 176, 94, 0) 100%
+    ),
+    linear-gradient(var(--tc), var(--tc));
+  -webkit-background-clip: text;
+  background-clip: text;
+  background-size: auto;
+  background-repeat: repeat;
+  transition: --tc 0.3s ease;
+}
+.on.tight .lit {
+  --lr: 150px;
+}
+.on .ph.lit {
+  --lr: calc(4.6 * var(--body));
+}
+
+/* names of stars */
+.on .names {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  font-size: var(--ui);
+}
+.nm {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font: 500 1em/1 var(--mono);
+  white-space: nowrap;
+  color: var(--hot);
+  opacity: 0;
+  transform-origin: 0 50%;
+  transition:
+    opacity var(--t-light) ease,
+    color var(--t-light) ease;
+  will-change: transform, opacity;
+}
+.nm.on {
+  opacity: 1;
+  color: var(--ink);
+  transition:
+    opacity 0.07s linear,
+    color var(--t-cool) cubic-bezier(0.45, 0, 0.4, 1);
+}
+.names.fast .nm {
+  transition: opacity 0.06s linear;
+}

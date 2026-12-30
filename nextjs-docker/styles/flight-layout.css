@@ -1,0 +1,309 @@
+/* the middle page: one straight run down the left edge of the content box. The columns that stay free are where the stars light up. */
+.on .s-work {
+  display: grid;
+  align-content: center;
+  padding: calc(var(--edge) + var(--nh)) var(--mx) calc(2 * var(--foot));
+}
+.on .say h2 {
+  font-size: var(--state);
+}
+.on .how {
+  cursor: default;
+}
+.on .behind {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* contact: the form in columns 1 to 6, every other way in columns 9 to 12, and nothing between the two. Their first lines stand level. */
+.on .s-contact {
+  display: grid;
+  grid-template-columns: minmax(0, calc(6 * var(--col) + 5 * var(--gut))) max(
+      300px,
+      calc(4 * var(--col) + 3 * var(--gut))
+    );
+  justify-content: space-between;
+  align-content: start;
+  align-items: start;
+  column-gap: 32px;
+  padding: var(--top, 20cqh) var(--mx) calc(var(--edge) + 16px);
+}
+.on .write {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+.on .sendrow {
+  width: 100%;
+}
+.on .ways {
+  margin: calc(var(--hl) + var(--s4) - 0.5 * (var(--row) - var(--lb))) 0 0 calc(-0.094 * var(--ico));
+}
+
+/* a tablet held upright: one column, the other ways under the form */
+@container site (min-width:560px) and (min-height:560px) and ((max-width:899px) or (max-aspect-ratio:1/1)) {
+  .on .s-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .on .ways {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: calc(1.5 * var(--s6));
+  }
+  .on .links {
+    margin-top: 0;
+  }
+  .on .place {
+    grid-column: 2;
+  }
+}
+/* a phone: the form first, the other ways at the foot of the page, all the spare space between the two */
+@container site (max-width:559px) {
+  .on .s-work {
+    align-content: end;
+    padding: calc(var(--edge) + var(--nh) + 12px) 20px calc(28cqh - 0.5 * var(--bh));
+  }
+  .on .how {
+    margin-top: 16px;
+  }
+  .on .ask {
+    margin-top: 16px;
+  }
+  .on .ask .btn {
+    width: 100%;
+    margin-top: 22px;
+  }
+  .on .s-contact {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: calc(var(--edge) + var(--nh) + 28px) 20px 20px;
+    --bh: 52px;
+  }
+  .on .s-contact > * {
+    flex: none;
+  }
+  .on .write {
+    align-self: stretch;
+  }
+  .on .write h2 {
+    margin-bottom: 20px;
+  }
+  .on .fld label {
+    margin-bottom: 6px;
+  }
+  .on .from {
+    margin-top: 22px;
+  }
+  .on .sendrow {
+    position: relative;
+    display: block;
+    margin-top: 24px;
+  }
+  .on .sendrow .btn {
+    width: 100%;
+  }
+  .on .note {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+  }
+  .on .note span {
+    display: block;
+    width: fit-content;
+  }
+  /* The room above is for the answer after Send: a line, and a link that is large enough to touch. */
+  .on .ways {
+    margin-block: auto;
+    padding-top: 58px;
+  }
+  .on .links {
+    grid-auto-flow: column;
+    column-gap: 32px;
+    margin-top: 24px;
+  }
+  .on .place {
+    margin-top: 28px;
+  }
+  .on .links .ic {
+    margin-inline: 0;
+  }
+  .on .links .lk {
+    gap: 0.42em;
+  }
+  /* anything longer than the window fades out before it reaches the nav */
+  .on .s-work.rolled,
+  .on .s-contact.rolled {
+    -webkit-mask-image: linear-gradient(
+      transparent calc(68px - var(--sy, 0px)),
+      #000 calc(84px - var(--sy, 0px))
+    );
+    mask-image: linear-gradient(transparent calc(68px - var(--sy, 0px)), #000 calc(84px - var(--sy, 0px)));
+  }
+}
+/* a low one: what there is to write comes first */
+@container site (max-width:559px) and (max-height:739px) {
+  .on .s-contact {
+    --bh: 48px;
+    padding-top: calc(var(--edge) + var(--nh) + 18px);
+    padding-bottom: 12px;
+  }
+  .on .write h2 {
+    margin-bottom: 8px;
+  }
+  .on .fld label {
+    margin-bottom: 4px;
+  }
+  .on .from {
+    margin-top: 14px;
+  }
+  .on .sendrow {
+    margin-top: 14px;
+  }
+  .on .ways {
+    margin-bottom: 0;
+  }
+  .on .links {
+    margin-top: 14px;
+  }
+  .on .place {
+    margin-top: 16px;
+  }
+}
+/* and a lower one: the rows stand closer, and are still large enough to touch */
+@container site (max-width:559px) and (max-height:663px) {
+  .on .s-contact {
+    --row: 44px;
+    padding-bottom: 6px;
+  }
+  .on .s-contact .tb {
+    min-height: 44px;
+  }
+}
+/* a phone on its side: the message, the email and Send on the left, everything else on the right */
+@container site (min-width:560px) and (max-height:559px) {
+  .on .s-work {
+    padding: calc(var(--edge) + var(--nh) + 4px) var(--mx) calc(2 * var(--foot) - 14px);
+  }
+  .on .ask {
+    margin-top: 16px;
+  }
+  .on .s-contact {
+    grid-template-columns: minmax(0, 1fr) 330px;
+    column-gap: clamp(24px, 5cqw, 60px);
+    padding-top: calc(var(--edge) + var(--nh) + 12px);
+    padding-bottom: 10px;
+  }
+  .on .fld label {
+    margin-bottom: 4px;
+  }
+  .on .from {
+    margin-top: 14px;
+  }
+  .on .sendrow {
+    margin-top: 14px;
+  }
+  .on .sendrow .btn {
+    min-width: 140px;
+    padding: 0 1.2em;
+  }
+  /* three lines, in a narrow one, are taller than the button. They move nothing. */
+  .on .note {
+    margin-block: -8px;
+  }
+  .on .ways {
+    margin: 0 0 0 calc(-0.094 * var(--ico));
+  }
+  .on .links {
+    grid-auto-flow: column;
+    column-gap: 32px;
+    margin-top: 20px;
+  }
+  .on .place {
+    margin-top: 16px;
+  }
+  .on .links .ic {
+    margin-inline: 0;
+  }
+  .on .links .lk {
+    gap: 0.42em;
+  }
+  .on .s-contact.rolled {
+    -webkit-mask-image: linear-gradient(
+      transparent calc(56px - var(--sy, 0px)),
+      #000 calc(72px - var(--sy, 0px))
+    );
+    mask-image: linear-gradient(transparent calc(56px - var(--sy, 0px)), #000 calc(72px - var(--sy, 0px)));
+  }
+}
+/* a small one */
+@container site (min-width:560px) and (max-width:719px) and (max-height:559px) {
+  .on .s-contact {
+    grid-template-columns: minmax(0, 1fr) max-content;
+    column-gap: clamp(20px, 5cqw, 40px);
+  }
+}
+/* and where it is very low the heading goes: the nav says the same above it */
+@container site (min-width:560px) and (max-height:359px) {
+  .on .s-contact {
+    padding-top: calc(var(--edge) + var(--nh) + 7px);
+  }
+  .on .write h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .on .ways {
+    margin-top: 0;
+  }
+  .on .from,
+  .on .sendrow {
+    margin-top: 10px;
+  }
+}
+/* no motion wanted: the names behind the four phrases are written out */
+@media (prefers-reduced-motion: reduce) {
+  .on .stop {
+    transition: opacity 0.22s ease;
+  }
+  .on .behind {
+    position: static;
+    width: 0;
+    min-width: min(100%, 34em);
+    height: auto;
+    margin-top: calc(0.72 * var(--big));
+    overflow: visible;
+    clip-path: none;
+  }
+  .on .lit,
+  .nm,
+  .btn,
+  .btn::before,
+  .cta b,
+  .cta b::before,
+  .cta b::after,
+  .lg::after {
+    transition-duration: 0.01s;
+  }
+  .cool {
+    animation-duration: 0.01s;
+  }
+}
+@container site (max-width:559px) {
+  @media (prefers-reduced-motion: reduce) {
+    .on .behind {
+      margin-top: 20px;
+    }
+    .on .s-work {
+      padding-bottom: calc(20cqh - 0.5 * var(--bh));
+    }
+  }
+}

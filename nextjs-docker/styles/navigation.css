@@ -1,0 +1,227 @@
+/* ---------- nav: glass ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 6;
+}
+.pill {
+  position: absolute;
+  top: var(--edge);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(0.2 * var(--nh));
+  height: var(--nh);
+  padding: 0 7px 0 calc(0.36 * var(--nh));
+  border-radius: 999px;
+  white-space: nowrap;
+  background:
+    linear-gradient(135deg, rgba(234, 241, 247, 0.12), rgba(234, 241, 247, 0.035)),
+    rgba(16, 33, 49, calc(0.62 + 0.26 * var(--burn, 0)));
+  border: 1px solid rgba(234, 241, 247, 0.15);
+  box-shadow:
+    inset 0 1px 0 rgba(234, 241, 247, 0.16),
+    0 16px 34px -20px rgba(2, 8, 14, 0.8);
+  -webkit-backdrop-filter: blur(16px) saturate(150%) brightness(calc(1 - 0.68 * var(--burn, 0)));
+  backdrop-filter: blur(16px) saturate(150%) brightness(calc(1 - 0.68 * var(--burn, 0)));
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pill {
+    background: #14283a;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+.home {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  line-height: 0;
+  border-radius: 8px;
+}
+.logo {
+  display: block;
+  width: calc(1.36 * var(--nh));
+  height: calc(0.455 * var(--nh));
+  fill: var(--ink);
+  overflow: visible;
+}
+.fl {
+  fill: var(--amber);
+}
+.home .fl {
+  transform-box: fill-box;
+  transform-origin: 42% 100%;
+  transition: transform var(--t-hover) var(--out);
+}
+.logo {
+  transition: transform var(--t-press) var(--out);
+}
+.home:active .logo {
+  transform: scale(0.96);
+}
+.lang {
+  display: flex;
+  gap: 8px;
+}
+.lg {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: max(48px, 2.55em);
+  height: 48px;
+  padding: 0 0.5em;
+  font: 500 var(--ui)/1 var(--sans);
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  color: var(--ink2);
+  transition:
+    color var(--t-hover) ease,
+    transform var(--t-press) var(--out);
+}
+.lg:active {
+  color: var(--ink);
+  transform: scale(0.94);
+}
+.lg + .lg {
+  justify-content: flex-start;
+}
+/* where one is, a language or a page: the same dot under the word */
+.lg::after,
+.cta b::after {
+  content: '';
+  position: absolute;
+  right: calc(1.18em - 2.5px);
+  top: calc(50% + 0.66em);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ink);
+  opacity: 0;
+  transform: translateY(-2px) scale(0.4);
+  transition:
+    opacity var(--t-hover) ease,
+    transform var(--t-hover) var(--out);
+}
+.cta b::after {
+  right: calc(50% - 2.5px);
+}
+.lg + .lg::after {
+  right: auto;
+  left: calc(1.14em - 2.5px);
+}
+.lg[aria-current] {
+  color: var(--ink);
+}
+.lg[aria-current]::after,
+.cta[aria-current] b::after {
+  opacity: 1;
+  transform: none;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  text-decoration: none;
+  border-radius: 999px;
+}
+.cta b {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  height: calc(var(--nh) - 14px);
+  padding: 0 calc(0.3 * var(--nh));
+  border-radius: 999px;
+  font: 600 var(--ui)/1 var(--sans);
+  color: var(--ink);
+  background: rgba(234, 241, 247, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(234, 241, 247, 0.22);
+  transition:
+    color var(--t-hover) ease,
+    transform var(--t-press) var(--out),
+    background-color var(--t-hover) ease,
+    box-shadow var(--t-hover) ease;
+}
+.cta b::before,
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--px, 50%) var(--py, 50%), #ffd9a6 0, var(--amber) 60%);
+  clip-path: circle(0 at var(--px, 50%) var(--py, 50%));
+  transition: clip-path calc(1.2 * var(--t-hover)) cubic-bezier(0.3, 0.1, 0.3, 1);
+}
+.cta:focus-visible {
+  outline-offset: -3px;
+}
+.cta:active b {
+  transform: scale(0.97);
+}
+@media (hover: hover) {
+  .cta:not([aria-current]):hover b {
+    color: var(--onamber);
+  }
+  .cta:not([aria-current]):hover b::before {
+    clip-path: circle(150% at var(--px, 50%) var(--py, 50%));
+  }
+  .lg:hover {
+    color: var(--ink);
+  }
+  .home:hover .fl {
+    transform: scale(1.12, 1.2);
+  }
+}
+/* on its own page it is no button any more */
+.cta[aria-current] {
+  cursor: default;
+}
+.cta[aria-current] b {
+  background-color: transparent;
+  box-shadow: none;
+}
+.cta[aria-current] b::before {
+  transition-duration: var(--t-press);
+}
+/* a phone: the nav stands on the left, the two icons beside it. In a narrow one it only offers the other language. */
+@container site (max-width:559px) {
+  .pill {
+    left: var(--edge);
+    transform: none;
+  }
+  .tools {
+    padding-right: 4px;
+  }
+}
+@container site (max-width:439px) {
+  .lg[aria-current] {
+    display: none;
+  }
+  .lg,
+  .lg + .lg {
+    justify-content: center;
+    padding: 0;
+  }
+}
+@container site (max-width:345px) {
+  .pill {
+    gap: 4px;
+    padding-left: 12px;
+  }
+  .logo {
+    width: 54px;
+    height: 18px;
+  }
+  .lg {
+    width: 44px;
+  }
+  .cta b {
+    padding: 0 10px;
+  }
+}

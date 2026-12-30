@@ -1,0 +1,14 @@
+# Content-Security-Policy: the rest of it stands in every page, see scripts/write-policies.mjs
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+
+# their names have their fingerprints in them, so browsers can keep them for good
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/sound/*.m4a
+  Cache-Control: public, max-age=31536000, immutable

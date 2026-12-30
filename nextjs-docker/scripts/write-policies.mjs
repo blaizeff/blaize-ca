@@ -1,4 +1,5 @@
-/* Runs after the build and gives every page its Content-Security-Policy. It trusts nothing but this site's own files. The
+/* Runs after the build and gives every page its Content-Security-Policy. It trusts nothing but this site's own files and
+   the script of Cloudflare's visitor statistics, which Cloudflare adds to the pages when it serves them. The
    few scripts and styles that stand in the page itself are known by their fingerprints, which change with every build,
    and are too many for a line in public/_headers. So the policy stands in the page. */
 import { createHash } from 'node:crypto';
@@ -6,6 +7,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 const out = new URL('../out/', import.meta.url);
 const start = '<meta charSet="utf-8"/>';
+const statistics = 'https://static.cloudflareinsights.com/beacon.min.js/';
 
 /** The fingerprints of what stands in a page between <script> or <style> and its end. */
 function fingerprints(page, tag) {
@@ -21,7 +23,7 @@ for (const name of (await readdir(out)).filter((each) => each.endsWith('.html'))
   if (page.split(start).length !== 2) throw new Error(`${name} does not begin the way it used to`);
   const policy = [
     `default-src 'none'`,
-    `script-src 'self' ${fingerprints(page, 'script')}`,
+    `script-src 'self' ${statistics} ${fingerprints(page, 'script')}`,
     `style-src 'self' ${fingerprints(page, 'style')}`,
     `connect-src 'self'`,
     `font-src 'self'`,
